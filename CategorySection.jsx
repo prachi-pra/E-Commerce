@@ -1,0 +1,37 @@
+import React from 'react'
+import ManCategory from'../assets/images/Mens.jpg';
+import WomenCategory from '../assets/images/women1.jpg';
+import Kids1Category from '../assets/images/kids1.jpg';
+
+const CategorySection = () => {
+    const category = [
+        {
+            title: "Mens",
+            imageUrl: ManCategory,
+        },
+        {
+            title: "Women",
+            imageUrl: WomenCategory,
+        },
+        {
+            title: "Kids",
+            imageUrl: Kids1Category,
+        },
+    ]
+  return (
+    <div className='container mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 cursor-pinter mt-10'>
+        {category.map((category, index) => (
+            <div key={index} className='relative h-64 tranform transition-tranform duration-300 hover:scale-105 cursor-pointer'>
+              <img src={category.imageUrl} alt="" className='w-full f-full object-cover rounded-lg shadow-md' />
+              <div className='absolute top-20 left-12'>
+                 <p className='text-xl font-bold'>{category.title}</p>
+                 <p className='text-gray-600'>View All</p>
+              </div>  
+            </div>    
+        ))}
+      
+    </div>
+  )
+}
+
+export default CategorySection;
